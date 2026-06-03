@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petit Commerce & Industrie</title>
+  <meta name="description" content="Petit Commerce & Industrie — Representantes comerciais com qualidade, inovação e excelência no atendimento. Brinquedos, eletrodomésticos, informática e muito mais.">
+  <meta name="keywords" content="representante comercial, brinquedos, eletrodomésticos, ar condicionado, geladeira, fogão, material esportivo, informática, Teresina, Piauí">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Petit Commerce & Industrie">
+  <meta name="language" content="pt-BR">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Petit Commerce & Industrie">
+  <meta property="og:description" content="Representantes comerciais com qualidade, inovação e excelência no atendimento. Soluções e produtos de qualidade para o seu negócio.">
+  <meta property="og:image" content="https://www.petitcommerce.com.br/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.petitcommerce.com.br">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="shortcut icon" type="image/png" href="logo.png">
+
+  <link rel="preload" as="image" href="images/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== VARIÁVEIS ===== */
+    :root {
+      --preto: #0d0d0d;
+      --dark: #1a1a1a;
+      --cinza-escuro: #2e2e2e;
+      --cinza: #555;
+      --cinza-medio: #999;
+      --cinza-claro: #e0e0e0;
+      --off-white: #f5f5f5;
+      --branco: #fff;
+      --header-h: 78px;
+      --radius: 12px;
+      --trans: 0.25s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--preto);
+      background: var(--branco);
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: var(--preto);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: box-shadow 0.35s ease;
+    }
+
+    .hd-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-link img {
+      height: 52px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color var(--trans);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--branco);
+      transform: scaleX(0);
+      transition: transform var(--trans);
+      transform-origin: left;
+    }
+
+    nav a:hover { color: var(--branco); }
+    nav a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: var(--branco) !important;
+      color: var(--preto) !important;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--cinza-claro) !important; }
+
+    .menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 6px;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--branco);
+      border-radius: 2px;
+      transition: var(--trans);
+    }
+
+    .menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-btn.active span:nth-child(2) { opacity: 0; }
+    .menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mob-nav {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0;
+      background: var(--dark);
+      padding: 20px 28px 28px;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 999;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .mob-nav.open { display: flex; }
+
+    .mob-nav a {
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color var(--trans);
+    }
+
+    .mob-nav a:last-child {
+      border-bottom: none;
+      color: var(--branco);
+      font-weight: 600;
+      padding-top: 16px;
+    }
+
+    /* ===== HERO ===== */
+    #inicio {
+      min-height: 100vh;
+      min-height: 100svh;
+      background:
+        linear-gradient(rgba(13,13,13,0.80), rgba(13,13,13,0.80)),
+        url('images/hero.jpg') center center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: var(--header-h);
+      text-align: center;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(80,80,80,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 60px 28px 48px;
+    }
+
+    .hero-logo {
+      height: 90px;
+      width: auto;
+      margin: 0 auto 36px;
+      filter: brightness(0) invert(1);
+    }
+
+    .hero-inner h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--branco);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-inner h2 {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--branco);
+      margin: 0 auto 32px;
+      opacity: 0.4;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--branco);
+      color: var(--preto);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background var(--trans);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-solid:hover { background: var(--cinza-claro); }
+
+    .btn-outline-w {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      color: var(--branco);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: background var(--trans), border-color var(--trans);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-outline-w:hover {
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+
+    .hstat strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--branco);
+    }
+
+    .hstat span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ===== UTILITÁRIOS ===== */
+    .section { padding: 96px 28px; overflow-x: clip; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cinza);
+      margin-bottom: 16px;
+    }
+
+    .tag::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: var(--cinza);
+    }
+
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--preto);
+      margin-bottom: 16px;
+    }
+
+    .sec-sub {
+      font-size: 1rem;
+      color: var(--cinza);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    .sec-head { margin-bottom: 56px; }
+
+    /* ===== SOBRE ===== */
+    #sobre {
+      background:
+        linear-gradient(rgba(255,255,255,0.94), rgba(255,255,255,0.94)),
+        url('images/sobre.jpg') center center / cover no-repeat;
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .sobre-text p {
+      font-size: 0.97rem;
+      color: var(--cinza);
+      line-height: 1.82;
+      margin-bottom: 18px;
+    }
+
+    .sobre-valores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .valor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      background: var(--off-white);
+      border-radius: 8px;
+    }
+
+    .val-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--preto);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .val-check svg { color: var(--branco); }
+
+    .valor-item p {
+      font-size: 0.83rem;
+      color: var(--cinza-escuro);
+      font-weight: 500;
+      line-height: 1.4;
+      margin: 0 !important;
+    }
+
+    .sobre-card {
+      background: var(--preto);
+      border-radius: 16px;
+      padding: 48px 40px;
+      color: var(--branco);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sobre-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .sobre-card img {
+      height: 56px;
+      width: auto;
+      margin-bottom: 28px;
+      filter: brightness(0) invert(1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .sobre-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sobre-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sobre-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 100px;
+      margin-top: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== PRODUTOS ===== */
+    #produtos {
+      background:
+        linear-gradient(rgba(245,245,245,0.93), rgba(245,245,245,0.93)),
+        url('images/produtos.jpg') center center / cover no-repeat;
+    }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .prod-card {
+      background: var(--branco);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      border: 1px solid var(--cinza-claro);
+      transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .prod-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--preto);
+      transform: scaleX(0);
+      transition: transform var(--trans);
+      transform-origin: left;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.09);
+      border-color: var(--cinza-escuro);
+    }
+
+    .prod-card:hover::after { transform: scaleX(1); }
+
+    .prod-ico {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: var(--off-white);
+      border: 1px solid var(--cinza-claro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--preto);
+    }
+
+    .prod-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--preto);
+      margin-bottom: 8px;
+    }
+
+    .prod-card p {
+      font-size: 0.84rem;
+      color: var(--cinza);
+      line-height: 1.65;
+    }
+
+    /* ===== ATUAÇÃO ===== */
+    #atuacao {
+      background:
+        linear-gradient(rgba(13,13,13,0.86), rgba(13,13,13,0.86)),
+        url('images/atuacao.jpg') center center / cover no-repeat;
+    }
+
+    #atuacao .tag { color: rgba(255,255,255,0.5); }
+    #atuacao .tag::before { background: rgba(255,255,255,0.5); }
+    #atuacao .sec-title { color: var(--branco); }
+
+    .atu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .atu-text p {
+      font-size: 0.97rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.82;
+      margin-bottom: 32px;
+    }
+
+    .atu-destaques {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .atu-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px 18px;
+      transition: background var(--trans), border-color var(--trans);
+    }
+
+    .atu-item:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .atu-item h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--branco);
+      margin-bottom: 6px;
+    }
+
+    .atu-item p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+
+    .atu-visual {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 48px 40px;
+      text-align: center;
+    }
+
+    .atu-visual img {
+      height: 80px;
+      width: auto;
+      margin: 0 auto 24px;
+      filter: brightness(0) invert(1);
+      opacity: 0.85;
+    }
+
+    .atu-visual p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .atu-visual a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--branco);
+      color: var(--preto);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background var(--trans);
+    }
+
+    .atu-visual a:hover { background: var(--cinza-claro); }
+
+    /* ===== CONTATO ===== */
+    #contato { background: var(--branco); }
+
+    .cont-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .cont-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cont-info > p {
+      font-size: 0.93rem;
+      color: var(--cinza);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .cont-items { display: flex; flex-direction: column; gap: 20px; }
+
+    .ci {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .ci-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--off-white);
+      border: 1px solid var(--cinza-claro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--preto);
+    }
+
+    .ci-data label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--cinza-medio);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .ci-data p, .ci-data a {
+      font-size: 0.95rem;
+      color: var(--preto);
+      font-weight: 500;
+      transition: color var(--trans);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .ci-data a:hover { color: var(--cinza); }
+
+    /* Mapa */
+    .mapa-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--cinza-claro);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .mapa-wrap iframe {
+      width: 100%;
+      height: 360px;
+      display: block;
+      border: none;
+    }
+
+    .mapa-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      background: var(--off-white);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--cinza-escuro);
+      transition: background var(--trans);
+    }
+
+    .mapa-link:hover { background: var(--cinza-claro); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--preto);
+      padding: 60px 28px 36px;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .ft-wrap { max-width: 1280px; margin: 0 auto; }
+
+    .ft-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .ft-brand img {
+      height: 48px;
+      width: auto;
+      margin-bottom: 18px;
+      filter: brightness(0) invert(1);
+    }
+
+    .ft-brand p {
+      font-size: 0.87rem;
+      line-height: 1.72;
+      max-width: 300px;
+      margin-bottom: 10px;
+    }
+
+    .ft-cnpj { font-size: 0.76rem; color: rgba(255,255,255,0.3); }
+
+    .ft-col h4 {
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--branco);
+      margin-bottom: 18px;
+    }
+
+    .ft-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .ft-links a {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.87rem;
+      transition: color var(--trans);
+    }
+
+    .ft-links a:hover { color: var(--branco); }
+
+    .ft-sep { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 14px 0; }
+
+    .ft-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    /* ===== WHATSAPP ===== */
+    .wa-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 998;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.38);
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+
+    .wa-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.52);
+    }
+
+    .wa-btn svg { width: 28px; height: 28px; fill: white; }
+    .wa-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+    /* ===== SCROLL PROGRESS ===== */
+    .scroll-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--branco);
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
+
+    /* ===== HEADER SCROLLED ===== */
+    header.scrolled {
+      box-shadow: 0 4px 28px rgba(0,0,0,0.55);
+    }
+
+    /* ===== ACTIVE NAV ===== */
+    nav a.active {
+      color: var(--branco) !important;
+    }
+    nav a.active::after {
+      transform: scaleX(1) !important;
+    }
+
+    /* ===== SCROLL CUE ===== */
+    .scroll-cue {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: rgba(255,255,255,0.35);
+      animation: cue-bounce 2.2s ease-in-out infinite;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    @keyframes cue-bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0);    opacity: 0.35; }
+      50%       { transform: translateX(-50%) translateY(10px); opacity: 0.75; }
+    }
+
+    /* ===== REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVO ===== */
+
+    /* 1024px – tablets largos */
+    @media (max-width: 1024px) {
+      .sobre-grid { gap: 48px; }
+      .atu-grid   { gap: 48px; }
+      .ft-top { grid-template-columns: 1fr 1fr; }
+      .ft-brand { grid-column: 1 / -1; }
+      .prod-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+    }
+
+    /* 768px – tablets e mobile */
+    @media (max-width: 768px) {
+      nav, .nav-cta { display: none !important; }
+      .menu-btn { display: flex; }
+
+      .hero-inner { padding: 48px 20px 80px; }
+      .hero-logo { height: 70px; margin-bottom: 24px; }
+      .hero-stats { gap: 28px; margin-top: 36px; padding-top: 28px; }
+      .hstat strong { font-size: 1.7rem; }
+      .scroll-cue { bottom: 20px; }
+
+      .section { padding: 64px 20px; }
+      .sec-head { margin-bottom: 40px; }
+
+      .sobre-grid,
+      .atu-grid,
+      .cont-grid { grid-template-columns: 1fr; gap: 36px; }
+
+      .sobre-valores { grid-template-columns: 1fr 1fr; }
+      .atu-destaques { grid-template-columns: 1fr 1fr; }
+      .sobre-card { padding: 36px 28px; }
+
+      .prod-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .ft-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 28px; padding-bottom: 28px; }
+      .ft-brand p { max-width: 100%; }
+      .ft-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    /* 480px – smartphones */
+    @media (max-width: 480px) {
+      :root { --header-h: 64px; }
+
+      .logo-link img { height: 40px; }
+      .hd-inner { padding: 0 16px; }
+      .menu-btn { padding: 8px; }
+
+      .hero-inner { padding: 40px 16px 72px; }
+      .hero-logo { height: 56px; margin-bottom: 20px; }
+      .hero-inner h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+      .hero-inner h2 { font-size: 0.97rem; }
+      .hero-divider { margin-bottom: 24px; }
+      .hero-btns { flex-direction: column; width: 100%; }
+      .btn-solid, .btn-outline-w { width: 100%; justify-content: center; padding: 14px 24px; }
+      .hero-stats { flex-direction: column; gap: 20px; align-items: center; margin-top: 28px; padding-top: 24px; }
+      .hstat strong { font-size: 1.8rem; }
+
+      .section { padding: 52px 16px; }
+      .sec-title { font-size: 1.7rem; }
+      .sec-head { margin-bottom: 32px; }
+      .sec-sub { font-size: 0.93rem; }
+
+      .sobre-valores { grid-template-columns: 1fr; }
+      .sobre-card { padding: 28px 20px; }
+      .sobre-card h3 { font-size: 1.25rem; }
+
+      .prod-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .prod-card { padding: 22px 16px; }
+      .prod-card h3 { font-size: 1.05rem; }
+
+      .atu-destaques { grid-template-columns: 1fr; gap: 10px; }
+      .atu-visual { padding: 32px 20px; }
+      .atu-visual a { width: 100%; justify-content: center; }
+
+      .ci-ico { width: 40px; height: 40px; }
+      .ci-data p, .ci-data a { font-size: 0.88rem; }
+      .mapa-wrap iframe { height: 260px; }
+
+      .wa-btn { width: 50px; height: 50px; bottom: 20px; right: 16px; }
+      .wa-btn svg { width: 24px; height: 24px; }
+
+      .ft-top { gap: 22px; }
+      footer { padding: 48px 16px 28px; }
+    }
+
+    /* 360px – dispositivos muito pequenos */
+    @media (max-width: 360px) {
+      .hero-inner h1 { font-size: 1.75rem; }
+      .sec-title { font-size: 1.5rem; }
+      .prod-grid { grid-template-columns: 1fr; }
+      .atu-destaques { grid-template-columns: 1fr; }
+      .sobre-valores { grid-template-columns: 1fr; }
+      .hero-stats { gap: 16px; }
+      .hstat strong { font-size: 1.6rem; }
+    }
+
+    /* Acessibilidade – sem animações */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .scroll-cue { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progresso -->
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="hd-inner">
+      <a href="#inicio" class="logo-link" aria-label="Petit Commerce & Industrie — Página inicial">
+        <img src="logo.png" alt="Logo Petit Commerce & Industrie">
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#atuacao">Atuação</a>
+        <a href="#contato" class="nav-cta">Fale conosco</a>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <nav class="mob-nav" id="mobNav" aria-label="Navegação mobile">
+    <a href="#sobre"    class="close-nav">Sobre nós</a>
+    <a href="#produtos" class="close-nav">Produtos</a>
+    <a href="#atuacao"  class="close-nav">Atuação</a>
+    <a href="#contato"  class="close-nav">Fale conosco →</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="inicio" aria-label="Início">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-grad"    aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <img src="logo.png" alt="Petit Commerce & Industrie" class="hero-logo">
+
+      <h1>Petit Commerce<br>& Industrie</h1>
+
+      <div class="hero-divider" aria-hidden="true"></div>
+
+      <h2>Representantes comerciais com qualidade, inovação e excelência no atendimento. Soluções e produtos para impulsionar o seu negócio.</h2>
+
+      <div class="hero-btns">
+        <a href="https://wa.me/558689061522" class="btn-solid">Fale pelo WhatsApp</a>
+        <a href="#produtos" class="btn-outline-w">Ver produtos</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat">
+          <strong>7+</strong>
+          <span>Categorias de produtos</span>
+        </div>
+        <div class="hstat">
+          <strong>Seg–Sáb</strong>
+          <span>Atendimento disponível</span>
+        </div>
+        <div class="hstat">
+          <strong>100%</strong>
+          <span>Compromisso com o cliente</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="scroll-cue" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section id="sobre" class="section">
+    <div class="wrap">
+      <div class="sobre-grid">
+        <div class="sobre-text">
+          <span class="tag">Nossa história</span>
+          <h2 class="sec-title">Compromisso e qualidade desde o início</h2>
+
+          <p>A Petit Commerce surgiu com o propósito de oferecer soluções comerciais com qualidade, praticidade e atendimento diferenciado. Fundada a partir da iniciativa de empreender com compromisso e responsabilidade, a empresa nasceu buscando atender às necessidades dos clientes de forma eficiente.</p>
+
+          <p>Construímos relações de confiança e crescimento contínuo no mercado, sempre focados na satisfação e no resultado dos nossos parceiros comerciais.</p>
+
+          <div class="sobre-valores">
+            <div class="valor-item">
+              <div class="val-check">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Ética e transparência</p>
+            </div>
+            <div class="valor-item">
+              <div class="val-check">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Compromisso com o cliente</p>
+            </div>
+            <div class="valor-item">
+              <div class="val-check">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Respeito às pessoas</p>
+            </div>
+            <div class="valor-item">
+              <div class="val-check">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Melhoria contínua</p>
+            </div>
+            <div class="valor-item">
+              <div class="val-check">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Inovação</p>
+            </div>
+            <div class="valor-item">
+              <div class="val-check">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p>Responsabilidade</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sobre-card">
+          <img src="logo.png" alt="Petit Commerce & Industrie" loading="lazy">
+          <h3>Referência no segmento comercial</h3>
+          <p>Nossa visão é ser referência no segmento comercial, oferecendo produtos e serviços com qualidade, inovação e excelência no atendimento. Atuamos como representantes comerciais com foco em resultados reais para nossos clientes.</p>
+          <span class="sobre-badge">CNPJ: 60.646.654/0001-19</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUTOS ===== -->
+  <section id="produtos" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">O que oferecemos</span>
+        <h2 class="sec-title">Nossos produtos</h2>
+        <p class="sec-sub">Representamos uma ampla variedade de produtos de qualidade para atender as necessidades do seu negócio e dos seus clientes.</p>
+      </div>
+
+      <div class="prod-grid">
+
+        <article class="prod-card reveal">
+          <div class="prod-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </div>
+          <h3>Brinquedos</h3>
+          <p>Ampla linha de brinquedos educativos e recreativos para todas as idades, com qualidade e segurança.</p>
+        </article>
+
+        <article class="prod-card reveal">
+          <div class="prod-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          </div>
+          <h3>Material esportivo</h3>
+          <p>Equipamentos e acessórios esportivos para prática de atividades físicas e esportes variados.</p>
+        </article>
+
+        <article class="prod-card reveal">
+          <div class="prod-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z"/><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2"/><line x1="12" y1="12" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+          </div>
+          <h3>Fogões</h3>
+          <p>Fogões de diferentes modelos e capacidades, unindo praticidade, design e eficiência para o dia a dia.</p>
+        </article>
+
+        <article class="prod-card reveal">
+          <div class="prod-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 11h4"/></svg>
+          </div>
+          <h3>Ar condicionado</h3>
+          <p>Sistemas de climatização para ambientes residenciais e comerciais com tecnologia e eficiência energética.</p>
+        </article>
+
+        <article class="prod-card reveal">
+          <div class="prod-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 10h16"/><circle cx="12" cy="15" r="2"/></svg>
+          </div>
+          <h3>Geladeiras</h3>
+          <p>Refrigeradores e freezers com tecnologia moderna, economia de energia e design elegante.</p>
+        </article>
+
+        <article class="prod-card reveal">
+          <div class="prod-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3>Material de expediente</h3>
+          <p>Papelaria, escritório e suprimentos para o ambiente corporativo e educacional com qualidade e variedade.</p>
+        </article>
+
+        <article class="prod-card reveal">
+          <div class="prod-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Informática</h3>
+          <p>Computadores, periféricos, acessórios e suprimentos de informática para produtividade e conectividade.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ATUAÇÃO ===== -->
+  <section id="atuacao" class="section">
+    <div class="wrap">
+      <div class="atu-grid">
+        <div class="atu-text">
+          <span class="tag">Mercado de atuação</span>
+          <h2 class="sec-title" style="color: var(--branco);">Representação comercial de excelência</h2>
+          <p>Atuamos como representantes comerciais e agentes do comércio de mercadorias em geral não especializado, oferecendo soluções e produtos de qualidade. Nosso diferencial está no atendimento próximo, na variedade de produtos e na confiabilidade das nossas parcerias.</p>
+
+          <div class="atu-destaques">
+            <div class="atu-item">
+              <h4>Qualidade garantida</h4>
+              <p>Produtos selecionados com critérios rigorosos de qualidade e procedência.</p>
+            </div>
+            <div class="atu-item">
+              <h4>Atendimento próximo</h4>
+              <p>Relacionamento direto e personalizado com cada cliente e parceiro.</p>
+            </div>
+            <div class="atu-item">
+              <h4>Variedade de produtos</h4>
+              <p>Portfólio diversificado para atender diferentes segmentos e demandas.</p>
+            </div>
+            <div class="atu-item">
+              <h4>Confiança e ética</h4>
+              <p>Relações comerciais baseadas na transparência e compromisso.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="atu-visual">
+          <img src="logo.png" alt="Petit Commerce & Industrie" loading="lazy">
+          <p>Pronto para conhecer nossas soluções? Entre em contato e descubra como podemos impulsionar o seu negócio.</p>
+          <a href="https://wa.me/558689061522">Fale conosco pelo WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTATO ===== -->
+  <section id="contato" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Fale conosco</span>
+        <h2 class="sec-title">Entre em contato</h2>
+        <p class="sec-sub">Estamos à disposição para atender você e sua empresa. Escolha o canal de sua preferência.</p>
+      </div>
+
+      <div class="cont-grid">
+        <div class="cont-info">
+          <h3>Informações de contato</h3>
+          <p>Atendemos de segunda a sexta-feira das 8h às 18h e aos sábados das 8h às 12h.</p>
+
+          <div class="cont-items">
+            <div class="ci">
+              <div class="ci-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.69 3.18 2 2 0 0 1 3.67 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l1.06-1.06a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="ci-data">
+                <label>Telefone / WhatsApp</label>
+                <a href="https://wa.me/558689061522">(86) 8906-1522</a>
+              </div>
+            </div>
+
+            <div class="ci">
+              <div class="ci-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="ci-data">
+                <label>E-mail</label>
+                <a href="mailto:petitcommerceeindustrie@hotmail.com">petitcommerceeindustrie@hotmail.com</a>
+              </div>
+            </div>
+
+            <div class="ci">
+              <div class="ci-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="ci-data">
+                <label>Endereço</label>
+                <p>Rua Carlos Fortes, 4114 — Bairro Zoobotânico</p>
+              </div>
+            </div>
+
+            <div class="ci">
+              <div class="ci-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="ci-data">
+                <label>Horário de atendimento</label>
+                <p>Seg–Sex: 8h às 18h &nbsp;|&nbsp; Sáb: 8h às 12h</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa -->
+        <div class="mapa-wrap">
+          <iframe
+            src="https://maps.google.com/maps?q=Rua+Carlos+Fortes,+4114,+Zoobotanico,+Teresina,+PI,+Brasil&output=embed&hl=pt-BR&z=15"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localização da Petit Commerce & Industrie">
+          </iframe>
+          <a href="https://maps.app.goo.gl/TYy8MGXuLScBRevv7" target="_blank" rel="noopener noreferrer" class="mapa-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ver no Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="ft-wrap">
+      <div class="ft-top">
+        <div class="ft-brand">
+          <img src="logo.png" alt="Logo Petit Commerce & Industrie" loading="lazy">
+          <p>Representantes comerciais com qualidade, inovação e excelência no atendimento. Soluções para o seu negócio.</p>
+          <p class="ft-cnpj">CNPJ: 60.646.654/0001-19 &nbsp;|&nbsp; petitcommerceeindustrie@hotmail.com</p>
+        </div>
+
+        <div class="ft-col">
+          <h4>Navegação</h4>
+          <ul class="ft-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre nós</a></li>
+            <li><a href="#produtos">Produtos</a></li>
+            <li><a href="#atuacao">Atuação</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="ft-col">
+          <h4>Produtos</h4>
+          <ul class="ft-links">
+            <li><a href="#produtos">Brinquedos</a></li>
+            <li><a href="#produtos">Material esportivo</a></li>
+            <li><a href="#produtos">Fogões</a></li>
+            <li><a href="#produtos">Ar condicionado</a></li>
+            <li><a href="#produtos">Geladeiras</a></li>
+            <li><a href="#produtos">Informática</a></li>
+          </ul>
+          <hr class="ft-sep">
+          <ul class="ft-links">
+            <li><a href="https://wa.me/558689061522">(86) 8906-1522</a></li>
+            <li><a href="mailto:petitcommerceeindustrie@hotmail.com">E-mail</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ft-bottom">
+        <p>© 2025 Petit Commerce & Industrie Ltda. Todos os direitos reservados.</p>
+        <p>Seg–Sex: 8h–18h &nbsp;|&nbsp; Sáb: 8h–12h</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MonteSite Footer -->
+  <div id="root"></div>
+  <!-- Rodapé MonteSite - Atualização Automática -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+  <!-- WhatsApp flutuante -->
+  <a href="https://wa.me/558689061522"
+     class="wa-btn"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <script>
+    // ── Menu mobile ──────────────────────────────────────────────
+    var menuBtn = document.getElementById('menuBtn');
+    var mobNav  = document.getElementById('mobNav');
+
+    menuBtn.addEventListener('click', function () {
+      var open = mobNav.classList.toggle('open');
+      menuBtn.classList.toggle('active', open);
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+
+    document.querySelectorAll('.close-nav').forEach(function (el) {
+      el.addEventListener('click', function () {
+        mobNav.classList.remove('open');
+        menuBtn.classList.remove('active');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── Scroll: progresso + header + parallax + ocultar cue ──────
+    var bar       = document.getElementById('scrollBar');
+    var hdr       = document.querySelector('header');
+    var heroSec   = document.getElementById('inicio');
+    var scrollCue = document.querySelector('.scroll-cue');
+    var ticking   = false;
+
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isTouch       = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    var useParallax   = !reducedMotion && !isTouch;
+
+    function onScroll() {
+      var sy = window.scrollY;
+
+      // Barra de progresso
+      var pct = sy / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+      bar.style.width = pct + '%';
+
+      // Header sombra
+      hdr.classList.toggle('scrolled', sy > 60);
+
+      // Parallax hero (apenas desktop sem preferência de movimento reduzido)
+      if (useParallax && sy < window.innerHeight) {
+        heroSec.style.backgroundPositionY = 'calc(50% + ' + (sy * 0.28) + 'px)';
+      }
+
+      // Ocultar indicador de scroll
+      if (scrollCue) scrollCue.style.opacity = sy > 80 ? '0' : '1';
+
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+    }, { passive: true });
+
+    // ── Nav ativa conforme seção visível ─────────────────────────
+    var navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    var secObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          var id = '#' + e.target.id;
+          navLinks.forEach(function (a) {
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    document.querySelectorAll('section[id]').forEach(function (s) { secObs.observe(s); });
+
+    // ── Contador animado nas hero stats ──────────────────────────
+    function animateCount(el, target, suffix, duration) {
+      var start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / duration, 1);
+        var ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(ease * target) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    var statsTriggered = false;
+    var statsObs = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !statsTriggered) {
+        statsTriggered = true;
+        var stats = document.querySelectorAll('.hstat strong');
+        // stats[0] = "7+", stats[2] = "100%"
+        if (stats[0]) animateCount(stats[0], 7,   '+', 1000);
+        if (stats[2]) animateCount(stats[2], 100, '%', 1400);
+        statsObs.disconnect();
+      }
+    }, { threshold: 0.5 });
+
+    var heroStats = document.querySelector('.hero-stats');
+    if (heroStats) statsObs.observe(heroStats);
+
+    // ── Reveal ao scroll ─────────────────────────────────────────
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    function applyReveal(sel, delay) {
+      document.querySelectorAll(sel).forEach(function (el, i) {
+        if (!el.classList.contains('reveal')) el.classList.add('reveal');
+        if (delay) el.style.transitionDelay = (i * delay) + 's';
+        revObs.observe(el);
+      });
+    }
+
+    applyReveal('.prod-card',  0.07);
+    applyReveal('.atu-item',   0.08);
+    applyReveal('.valor-item', 0.06);
+    applyReveal('.ci',         0.07);
+    applyReveal('.sobre-card', 0);
+    applyReveal('.sobre-text', 0);
+    applyReveal('.sec-head',   0);
+    applyReveal('.mapa-wrap',  0);
+    applyReveal('.cont-info',  0);
+    applyReveal('.atu-text',   0);
+    applyReveal('.atu-visual', 0);
+  </script>
+
+</body>
+</html>
