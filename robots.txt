@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://petitcommerce.com.br/sitemap.xml

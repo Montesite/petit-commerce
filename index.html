@@ -15,7 +15,7 @@
   <meta property="og:description" content="Representantes comerciais com qualidade, inovação e excelência no atendimento. Soluções e produtos de qualidade para o seu negócio.">
   <meta property="og:image" content="https://www.petitcommerce.com.br/logo.png">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.petitcommerce.com.br">
+  <meta property="og:url" content="https://petitcommerce.com.br/" />
   <meta property="og:locale" content="pt_BR">
 
   <link rel="icon" type="image/png" href="logo.png">
@@ -557,6 +557,58 @@
       line-height: 1.65;
     }
 
+    .prod-cta {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(13,13,13,0.96), rgba(46,46,46,0.96));
+      color: var(--branco);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.14);
+    }
+
+    .prod-cta-copy {
+      max-width: 560px;
+    }
+
+    .prod-cta-copy strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .prod-cta-copy p {
+      color: rgba(255,255,255,0.72);
+      line-height: 1.7;
+      font-size: 0.92rem;
+    }
+
+    .prod-cta a,
+    .cta-vitrine a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      background: var(--branco);
+      color: var(--preto);
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      transition: background var(--trans), transform var(--trans);
+    }
+
+    .prod-cta a:hover,
+    .cta-vitrine a:hover {
+      background: var(--cinza-claro);
+      transform: translateY(-1px);
+    }
+
     /* ===== ATUAÇÃO ===== */
     #atuacao {
       background:
@@ -651,6 +703,38 @@
     }
 
     .atu-visual a:hover { background: var(--cinza-claro); }
+
+    /* ===== CTA VITRINE ===== */
+    .cta-vitrine {
+      background:
+        linear-gradient(135deg, rgba(13,13,13,0.95), rgba(26,26,26,0.95)),
+        radial-gradient(circle at top right, rgba(103,61,230,0.28), transparent 42%);
+      color: var(--branco);
+      padding: 72px 28px;
+    }
+
+    .cta-vitrine-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-vitrine h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .cta-vitrine p {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.72);
+      max-width: 620px;
+    }
 
     /* ===== CONTATO ===== */
     #contato { background: var(--branco); }
@@ -924,6 +1008,15 @@
       .sobre-card { padding: 36px 28px; }
 
       .prod-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .prod-cta,
+      .cta-vitrine-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .prod-cta a,
+      .cta-vitrine a {
+        width: 100%;
+      }
 
       .ft-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 28px; padding-bottom: 28px; }
       .ft-brand p { max-width: 100%; }
@@ -964,6 +1057,10 @@
       .atu-destaques { grid-template-columns: 1fr; gap: 10px; }
       .atu-visual { padding: 32px 20px; }
       .atu-visual a { width: 100%; justify-content: center; }
+      .prod-cta,
+      .cta-vitrine { padding-left: 16px; padding-right: 16px; }
+      .prod-cta { padding-top: 20px; padding-bottom: 20px; }
+      .prod-cta-copy strong { font-size: 1.2rem; }
 
       .ci-ico { width: 40px; height: 40px; }
       .ci-data p, .ci-data a { font-size: 0.88rem; }
@@ -1000,6 +1097,18 @@
     }
   </style>
 <script async src="https://montesite.com.br/analytics.js" data-id="G-48XY2HX238"></script>
+  <link rel="canonical" href="https://petitcommerce.com.br/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Petit Commerce & Industrie",
+  "url": "https://petitcommerce.com.br/",
+  "description": "Petit Commerce & Industrie — Representantes comerciais com qualidade, inovação e excelência no atendimento. Brinquedos, eletrodomésticos, informática e muito mais.",
+  "image": "https://petitcommerce.com.br/logo.png",
+  "telephone": "+5586989061522"
+}
+</script>
 </head>
 <body>
 
@@ -1017,6 +1126,7 @@
         <a href="#sobre">Sobre</a>
         <a href="#produtos">Produtos</a>
         <a href="#atuacao">Atuação</a>
+        <a href="/vitrine/">Vitrine</a>
         <a href="#contato" class="nav-cta">Fale conosco</a>
       </nav>
 
@@ -1031,6 +1141,7 @@
     <a href="#sobre"    class="close-nav">Sobre nós</a>
     <a href="#produtos" class="close-nav">Produtos</a>
     <a href="#atuacao"  class="close-nav">Atuação</a>
+    <a href="/vitrine/" class="close-nav">Vitrine</a>
     <a href="#contato"  class="close-nav">Fale conosco →</a>
   </nav>
 
@@ -1207,6 +1318,14 @@
         </article>
 
       </div>
+
+      <div class="prod-cta reveal">
+        <div class="prod-cta-copy">
+          <strong>Conheça a vitrine completa dos produtos</strong>
+          <p>Acesse a vitrine da Petit Commerce para navegar pelo catálogo em um ambiente preparado para apresentação comercial.</p>
+        </div>
+        <a href="/vitrine/">Abrir vitrine</a>
+      </div>
     </div>
   </section>
 
@@ -1245,6 +1364,18 @@
           <a href="https://wa.me/558689061522">Fale conosco pelo WhatsApp</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA VITRINE ===== -->
+  <section class="cta-vitrine">
+    <div class="cta-vitrine-inner">
+      <div>
+        <span class="tag" style="color: rgba(255,255,255,0.55); margin-bottom: 14px;">Acesse agora</span>
+        <h2>Explore a vitrine completa da Petit Commerce</h2>
+        <p>Veja os produtos em uma experiência dedicada, com navegação simplificada e foco total na apresentação do catálogo.</p>
+      </div>
+      <a href="/vitrine/">Ir para a vitrine</a>
     </div>
   </section>
 
@@ -1340,6 +1471,7 @@
             <li><a href="#sobre">Sobre nós</a></li>
             <li><a href="#produtos">Produtos</a></li>
             <li><a href="#atuacao">Atuação</a></li>
+            <li><a href="/vitrine/">Vitrine</a></li>
             <li><a href="#contato">Contato</a></li>
           </ul>
         </div>
@@ -1373,7 +1505,7 @@
   <div id="root"></div>
   <!-- Rodapé MonteSite - Atualização Automática -->
   <div id="montesite-footer-badge"></div>
-  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+  <script src="https://api.montesite.com.br/functions/v1/get-footer-iframe"></script>
 
   <!-- WhatsApp flutuante -->
   <a href="https://wa.me/558689061522"
